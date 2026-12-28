@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <stdint.h>
+#include <limits.h>
+#include <float.h>
+#include <inttypes.h>
+
+#define MAX_READING 999999
+
+int main()
+{
+    double rupees = 0.0;
+    int64_t paise = 0;
+
+    printf("DATA TYPE SIZES\n");
+
+    printf("int = %zu bytes\n", sizeof(int));
+    printf("char = %zu bytes\n", sizeof(char));
+    printf("float = %zu bytes\n", sizeof(float));
+    printf("double = %zu bytes\n", sizeof(double));
+    printf("uint32_t = %zu bytes\n", sizeof(uint32_t));
+    printf("int64_t = %zu bytes\n", sizeof(int64_t));
+
+    printf("\nINTEGER LIMITS\n");
+
+    printf("INT_MAX = %d\n", INT_MAX);
+    printf("INT_MIN = %d\n", INT_MIN);
+    printf("UINT_MAX = %u\n", UINT_MAX);
+    printf("LLONG_MAX = %lld\n", LLONG_MAX);
+
+    printf("\nFLOATING POINT LIMITS\n");
+
+    printf("FLT_DIG = %d\n", FLT_DIG);
+    printf("DBL_DIG = %d\n", DBL_DIG);
+    printf("DBL_EPSILON = %.17g\n", DBL_EPSILON);
+
+    // Currency comparison
+    for(int i = 0; i < 10; i++)
+    {
+        rupees += 0.10;
+        paise += 10;
+    }
+
+    printf("\nCURRENCY COMPARISON\n");
+
+    printf("Double = %.17f\n", rupees);
+    printf("Integer Paise = %" PRId64 "\n", paise);
+
+    // Meter rollover
+    uint32_t previous = 999990;
+    uint32_t current = 12;
+
+    uint64_t consumption =
+        ((uint64_t)MAX_READING - previous)
+        + 1 + current;
+
+    printf("\nMETER ROLLOVER\n");
+
+    printf("Previous Reading = %u\n", previous);
+    printf("Current Reading = %u\n", current);
+    printf("Consumption = %" PRIu64 " units\n",
+           consumption);
+
+    return 0;
+}
