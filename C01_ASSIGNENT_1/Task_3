@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <stdint.h>
+
+#define MAX_METER_READING 999999
+
+enum ConsumerType {
+    DOMESTIC = 1,
+    COMMERCIAL = 2
+};
+
+/* Tariff values in paise */
+const int64_t DOMESTIC_FIXED_CHARGE = 5000;
+const int64_t COMMERCIAL_FIXED_CHARGE = 10000;
+const int64_t DOMESTIC_RATE = 500;
+const int64_t COMMERCIAL_RATE = 1000;
+
+int main(void)
+{
+    int type;
+    uint32_t previous, current;
+    uint64_t units;
+    int64_t fixed_charge, rate, total;
+
+    printf("Enter consumer type (1-Domestic, 2-Commercial): ");
+    if (scanf("%d", &type) != 1)
+        return 1;
+
+    printf("Enter previous and current readings: ");
+    if (scanf("%u %u", &previous, &current) != 2)
+        return 1;
+
+    if (previous > MAX_METER_READING ||
+        current > MAX_METER_READING ||
+        current < previous) {
+        printf("Invalid meter readings.\\n");
+        return 1;
+    }
+
+    if (type == DOMESTIC) {
+        fixed_charge = DOMESTIC_FIXED_CHARGE;
+        rate = DOMESTIC_RATE;
+    }
+    else if (type == COMMERCIAL) {
+        fixed_charge = COMMERCIAL_FIXED_CHARGE;
+        rate = COMMERCIAL_RATE;
+    }
+    else {
+        printf("Invalid consumer type.\\n");
+        return 1;
+    }
+
+    units = (uint64_t)current - previous;
+    total = fixed_charge + (int64_t)units * rate;
+
+    printf("\\nUnits Consumed: %llu\\n",
+           (unsigned long long)units);
+    printf("Total Bill: Rs. %lld.%02lld\\n",
+           (long long)(total / 100),
+           (long long)(total % 100));
+
+#ifdef DEBUG
+    printf("Fixed Charge: %lld paise\\n",
+           (long long)fixed_charge);
+    printf("Rate: %lld paise\\n", (long long)rate);
+#endif
+
+    return 0;
+}
