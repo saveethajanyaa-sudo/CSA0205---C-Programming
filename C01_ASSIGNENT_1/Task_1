@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+#define MAX 999999
+
+int main()
+{
+    int id, previous, current, consumption;
+    char type;
+    double fee, rate, usage, total;
+
+    printf("MUNICIPAL WATER BILLING SYSTEM\n");
+
+    printf("Enter Consumer ID: ");
+    scanf("%d", &id);
+
+    printf("Enter Consumer Type (D/C): ");
+    scanf(" %c", &type);
+
+    printf("Enter Previous Reading: ");
+    scanf("%d", &previous);
+
+    printf("Enter Current Reading: ");
+    scanf("%d", &current);
+
+    if (id <= 0 || previous < 0 || current < 0 ||
+        previous > MAX || current > MAX)
+    {
+        printf("Invalid Input!\n");
+        return 1;
+    }
+
+    if (type == 'D' || type == 'd')
+    {
+        fee = 50;
+        rate = 5;
+    }
+    else if (type == 'C' || type == 'c')
+    {
+        fee = 100;
+        rate = 10;
+    }
+    else
+    {
+        printf("Invalid Consumer Type!\n");
+        return 1;
+    }
+
+    if (current < previous)
+    {
+        printf("Invalid Meter Reading!\n");
+        return 1;
+    }
+
+    consumption = current - previous;
+    usage = consumption * rate;
+    total = fee + usage;
+
+    printf("\n----- WATER BILL -----\n");
+    printf("Consumer ID: %d\n", id);
+    printf("Consumption: %d units\n", consumption);
+    printf("Fixed Fee: Rs. %.2f\n", fee);
+    printf("Usage Charge: Rs. %.2f\n", usage);
+    printf("Total Bill: Rs. %.2f\n", total);
+
+    return 0;
+}
